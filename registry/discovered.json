@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T21:50:36.773549+00:00",
+  "updated_at": "2026-11-29T21:53:07.494863+00:00",
   "directory": "https://github.com/remoteintech/remote-jobs",
   "profile_count": 606,
   "errors": [],
@@ -61,7 +61,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/42-technologies.md",
-      "last_checked_at": "2026-11-24T01:47:01.788258+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.206085+00:00",
       "discovery_status": "needs_adapter",
       "discovery_error": "BlockedError: HTTP 403 from angel.co",
       "canonical_careers_url": "https://wellfound.com/company/42"
@@ -74,7 +74,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/90-seconds.md",
-      "last_checked_at": "2026-11-24T01:47:01.798953+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.261286+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://90seconds.com/about/careers/"
     },
@@ -160,7 +160,7 @@
       "region_hint": "asia-pacific",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/adaface.md",
-      "last_checked_at": "2026-11-24T01:47:01.971990+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.295753+00:00",
       "discovery_status": "needs_adapter",
       "discovery_error": "BlockedError: HTTP 403 from angel.co",
       "canonical_careers_url": "https://wellfound.com/company/adaface/jobs"
@@ -371,7 +371,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/akka.md",
-      "last_checked_at": "2026-11-24T01:47:01.981608+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.316376+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://akka.io/contact-us"
     },
@@ -383,7 +383,7 @@
       "region_hint": "asia-pacific",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alami.md",
-      "last_checked_at": "2026-11-24T01:47:01.998464+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.322198+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://alamisharia.co.id/en/career/"
     },
@@ -470,7 +470,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/alphasights.md",
-      "last_checked_at": "2026-11-24T01:47:01.999433+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.533063+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from engineering.alphasights.com"
     },
@@ -482,7 +482,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/amazon.md",
-      "last_checked_at": "2026-11-24T01:47:02.400882+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.698485+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.amazon.jobs/en/"
     },
@@ -494,7 +494,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/ambaum.md",
-      "last_checked_at": "2026-11-24T01:47:02.447464+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.860705+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://ambaum.com/careers"
     },
@@ -644,7 +644,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/argyle.md",
-      "last_checked_at": "2026-11-24T01:47:02.502356+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.892444+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.argyle.com/careers#open-positions"
     },
@@ -656,7 +656,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/arkency.md",
-      "last_checked_at": "2026-11-24T01:47:02.690262+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.958224+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://arkency.com/join-our-team/"
     },
@@ -692,7 +692,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/asana.md",
-      "last_checked_at": "2026-11-24T01:47:02.796724+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.011336+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://asana.com/jobs"
     },
@@ -716,7 +716,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/atozdebug.md",
-      "last_checked_at": "2026-11-24T23:35:29.544893+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.291566+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: robots.txt disallows /company/atozdebug/"
     },
@@ -728,7 +728,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/audiense.md",
-      "last_checked_at": "2026-11-24T23:35:29.545152+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.432021+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.audiense.com/about/careers/"
     },
@@ -752,7 +752,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/auth0.md",
-      "last_checked_at": "2026-11-24T23:35:29.545403+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.497950+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.okta.com/company/careers/"
     },
@@ -791,7 +791,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/axelerant.md",
-      "last_checked_at": "2026-11-24T23:35:29.545624+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.629953+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.axelerant.com/careers"
     },
@@ -815,7 +815,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bairesdev.md",
-      "last_checked_at": "2026-11-24T23:35:29.545855+00:00",
+      "last_checked_at": "2026-11-29T21:52:56.801846+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.bairesdev.com/join-us/"
     },
@@ -865,7 +865,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bandcamp.md",
-      "last_checked_at": "2026-11-24T23:35:29.546132+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.033834+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.songtradr.com/careers"
     },
@@ -902,7 +902,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bandzoogle.md",
-      "last_checked_at": "2026-11-24T23:35:29.546362+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.335279+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://bandzoogle.com/jobs"
     },
@@ -914,7 +914,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/basecamp.md",
-      "last_checked_at": "2026-11-24T23:35:29.636148+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.366921+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://37signals.com/jobs"
     },
@@ -926,7 +926,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bebanjo.md",
-      "last_checked_at": "2026-11-24T23:35:30.347609+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.420750+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.bebanjo.com/company/careers"
     },
@@ -938,7 +938,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/beenverified.md",
-      "last_checked_at": "2026-11-24T23:35:30.371085+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.568257+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.ltvco.com/careers/"
     },
@@ -950,7 +950,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/best-practical-solutions.md",
-      "last_checked_at": "2026-11-24T23:35:30.423971+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.782030+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://requesttracker.com/careers/"
     },
@@ -1013,7 +1013,7 @@
       "region_hint": "asia-pacific",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bharatpe.md",
-      "last_checked_at": "2026-11-24T23:35:30.513243+00:00",
+      "last_checked_at": "2026-11-29T21:52:57.840577+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://bharatpe.com/career/"
     },
@@ -1037,7 +1037,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bigdata-boutique.md",
-      "last_checked_at": "2026-11-24T23:35:30.535806+00:00",
+      "last_checked_at": "2026-11-29T21:52:58.050803+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://bigdataboutique.com/careers"
     },
@@ -1073,7 +1073,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bit-zesty.md",
-      "last_checked_at": "2026-11-24T23:35:30.777893+00:00",
+      "last_checked_at": "2026-11-29T21:52:58.075124+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://bitzesty.com/careers/"
     },
@@ -1174,7 +1174,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/boldare.md",
-      "last_checked_at": "2026-11-24T23:35:31.115755+00:00",
+      "last_checked_at": "2026-11-29T21:52:58.321867+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.boldare.com/career/"
     },
@@ -1186,7 +1186,7 @@
       "region_hint": "worldwide",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/bounteous.md",
-      "last_checked_at": "2026-11-24T23:35:31.140747+00:00",
+      "last_checked_at": "2026-11-29T21:52:58.462342+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.bounteous.com/careers/"
     },
@@ -2591,7 +2591,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/elsewhen.md",
-      "last_checked_at": "2026-11-28T21:49:39.562350+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.233510+00:00",
       "source": {
         "id": "employer-elsewhen",
         "name": "Elsewhen",
@@ -6858,7 +6858,7 @@
       "region_hint": "americas-europe",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/resend.md",
-      "last_checked_at": "2026-11-24T01:46:54.579754+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.234168+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://resend.com/careers"
     },
@@ -6908,7 +6908,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/revolgy.md",
-      "last_checked_at": "2026-11-24T01:46:54.996502+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.234451+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.revolgy.com/career#open-positions"
     },
@@ -6932,7 +6932,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/roadpass-digital.md",
-      "last_checked_at": "2026-11-24T01:46:55.012137+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.234700+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://roadtrippers.applytojob.com/apply"
     },
@@ -6982,7 +6982,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/sadapay.md",
-      "last_checked_at": "2026-11-24T01:46:55.304862+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.234955+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://sadapay.pk/careers"
     },
@@ -7238,7 +7238,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/seo-inc.md",
-      "last_checked_at": "2026-11-24T01:46:55.335430+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.235196+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.seoinc.com/seo-company/careers/"
     },
@@ -7274,7 +7274,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/shareup.md",
-      "last_checked_at": "2026-11-24T01:46:55.646873+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.235494+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://shareup.app/jobs/"
     },
@@ -7336,7 +7336,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/sigma-defense.md",
-      "last_checked_at": "2026-11-24T01:46:55.732751+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.235722+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from sigmadefense.com"
     },
@@ -7402,7 +7402,7 @@
       "region_hint": "americas-europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/simplabs.md",
-      "last_checked_at": "2026-11-24T01:46:55.797797+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.954808+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: robots.txt disallows /simplabs"
     },
@@ -7441,7 +7441,7 @@
       "region_hint": "other",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/skillcrush.md",
-      "last_checked_at": "2026-11-24T01:46:55.895239+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.984556+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "HTTPStatusError: Client error '404 Not Found' for url 'https://skillcrush.breezy.hr/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
@@ -7491,7 +7491,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/smmile-digital.md",
-      "last_checked_at": "2026-11-24T01:46:56.089193+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.985072+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.smmile.com/career-digital-marketing-agency-singapore/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
     },
@@ -7515,7 +7515,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/softwaremill.md",
-      "last_checked_at": "2026-11-24T01:46:56.170292+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.985535+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://softwaremill.com/join-us/"
     },
@@ -7553,7 +7553,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/soostone.md",
-      "last_checked_at": "2026-11-24T01:46:56.337071+00:00",
+      "last_checked_at": "2026-11-29T21:52:50.985992+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.soostone.com/contact"
     },
@@ -7601,7 +7601,7 @@
       "region_hint": "americas-europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/spreaker.md",
-      "last_checked_at": "2026-11-24T01:46:56.364331+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.012574+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://careers.spreaker.com/opportunities/"
     },
@@ -7639,7 +7639,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/spruce.md",
-      "last_checked_at": "2026-11-24T01:46:56.375413+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.030855+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://getspruce.com/careers/"
     },
@@ -7701,7 +7701,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/stitch-fix.md",
-      "last_checked_at": "2026-11-24T01:46:56.743794+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.082462+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.stitchfix.com/careers/jobs"
     },
@@ -7725,7 +7725,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/stripe.md",
-      "last_checked_at": "2026-11-24T01:46:56.786284+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.300242+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://stripe.com/careers"
     },
@@ -7774,7 +7774,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/surevine.md",
-      "last_checked_at": "2026-11-24T01:46:57.018595+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.615528+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://surevine.com/careers"
     },
@@ -7852,7 +7852,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/swiggy.md",
-      "last_checked_at": "2026-11-24T01:46:57.041285+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.618744+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://careers.swiggy.in/#/"
     },
@@ -7864,7 +7864,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/swimlane.md",
-      "last_checked_at": "2026-11-24T01:46:57.077136+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.688453+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://swimlane.com/careers/"
     },
@@ -7999,7 +7999,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/ted.md",
-      "last_checked_at": "2026-11-24T01:46:57.286413+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.762974+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.jazzhr.com/job-seekers"
     },
@@ -8011,7 +8011,7 @@
       "region_hint": "americas-europe",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/telerik.md",
-      "last_checked_at": "2026-11-24T01:46:57.358727+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.775945+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.progress.com/company/careers"
     },
@@ -8074,7 +8074,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/test-double.md",
-      "last_checked_at": "2026-11-24T01:46:57.653285+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.799305+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://testdouble.hire.trakstar.com/?"
     },
@@ -8120,7 +8120,7 @@
       "region_hint": "other",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/the-scale-factory.md",
-      "last_checked_at": "2026-11-24T01:46:57.810710+00:00",
+      "last_checked_at": "2026-11-29T21:52:51.865912+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://scalefactory.com/careers/"
     },
@@ -8132,7 +8132,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/the-wirecutter.md",
-      "last_checked_at": "2026-11-24T01:46:57.849104+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.053052+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from thewirecutter.com"
     },
@@ -8156,7 +8156,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/thorn.md",
-      "last_checked_at": "2026-11-24T01:46:58.024824+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.400908+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.thorn.org/careers/"
     },
@@ -8168,7 +8168,7 @@
       "region_hint": "other",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/thrive-market.md",
-      "last_checked_at": "2026-11-24T01:46:58.381301+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.426420+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://thrivemarketjobs.com/"
     },
@@ -8218,7 +8218,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/tipe.md",
-      "last_checked_at": "2026-11-24T01:46:58.491229+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.507206+00:00",
       "discovery_status": "needs_adapter",
       "discovery_error": "BlockedError: HTTP 403 from angel.co",
       "canonical_careers_url": "https://wellfound.com/company/tipe/jobs"
@@ -8231,7 +8231,7 @@
       "region_hint": "other",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/toast.md",
-      "last_checked_at": "2026-11-24T01:46:58.615793+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.568740+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://careers.toasttab.com/"
     },
@@ -8273,7 +8273,7 @@
       "region_hint": "other",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/toptal.md",
-      "last_checked_at": "2026-11-24T01:46:58.645204+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.794714+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.toptal.com/careers"
     },
@@ -8297,7 +8297,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/transfeera.md",
-      "last_checked_at": "2026-11-24T01:46:58.732026+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.826519+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://transfeera.com/carreiras/"
     },
@@ -8309,7 +8309,7 @@
       "region_hint": "other",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/transition-technologies-advanced-solutions.md",
-      "last_checked_at": "2026-11-24T01:46:59.038896+00:00",
+      "last_checked_at": "2026-11-29T21:52:52.983069+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.tt.com.pl/"
     },
@@ -8345,7 +8345,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/treehouse.md",
-      "last_checked_at": "2026-11-24T01:46:59.067310+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.041014+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://teamtreehouse.com/jobs"
     },
@@ -8357,7 +8357,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/treez.md",
-      "last_checked_at": "2026-11-24T01:46:59.311399+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.055431+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.treez.io/careers"
     },
@@ -8404,7 +8404,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/trussworks.md",
-      "last_checked_at": "2026-11-24T01:46:59.406155+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.246607+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://truss.works/jobs"
     },
@@ -8528,7 +8528,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/upcell.md",
-      "last_checked_at": "2026-11-24T01:46:59.448910+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.280205+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.upcell.io/about"
     },
@@ -8540,7 +8540,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/upwork-pro.md",
-      "last_checked_at": "2026-11-24T01:46:59.529693+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.496876+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from careers.upwork.com"
     },
@@ -8606,7 +8606,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/uship.md",
-      "last_checked_at": "2026-11-24T01:46:59.817274+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.520179+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.uship.com/about/careers/"
     },
@@ -8644,7 +8644,7 @@
       "region_hint": "other",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/vast-limits.md",
-      "last_checked_at": "2026-11-24T01:46:59.952738+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.697173+00:00",
       "discovery_status": "unresolved",
       "canonical_careers_url": "https://www.citrix.com/platform/uberagent.html#jobs",
       "discovery_error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.citrix.com/platform/uberagent.html/#jobs'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
@@ -8733,7 +8733,7 @@
       "region_hint": "other",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/vivo.md",
-      "last_checked_at": "2026-11-24T01:47:00.054746+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.726987+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://vivo.gupy.io"
     },
@@ -8809,7 +8809,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/webdevstudios.md",
-      "last_checked_at": "2026-11-24T01:47:00.082371+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.730857+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://webdevstudios.com/careers/"
     },
@@ -8821,7 +8821,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/webikon.md",
-      "last_checked_at": "2026-11-24T01:47:00.215141+00:00",
+      "last_checked_at": "2026-11-29T21:52:53.912593+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://webikon.sk/o-nas/navod-na-prezitie/"
     },
@@ -8857,7 +8857,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/whitecap-seo.md",
-      "last_checked_at": "2026-11-24T01:47:00.366632+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.004448+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.whitecapseo.com/careers"
     },
@@ -8881,7 +8881,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wikihow.md",
-      "last_checked_at": "2026-11-24T01:47:00.751499+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.347964+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.wikihow.com/wikiHow:Jobs"
     },
@@ -8893,7 +8893,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wikimedia-foundation.md",
-      "last_checked_at": "2026-11-24T01:47:00.892295+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.415748+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://wikimediafoundation.org/jobs/"
     },
@@ -8905,7 +8905,7 @@
       "region_hint": "other",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wildbit.md",
-      "last_checked_at": "2026-11-24T01:47:00.977194+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.536875+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.wildbit.com/jobs"
     },
@@ -8953,7 +8953,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wirefuture.md",
-      "last_checked_at": "2026-11-24T01:47:01.030614+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.648385+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://wirefuture.com/careers"
     },
@@ -8989,7 +8989,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wolverine-trading.md",
-      "last_checked_at": "2026-11-24T01:47:01.037337+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.656831+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.wolve.com/careers"
     },
@@ -9079,7 +9079,7 @@
       "region_hint": "americas",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/wyeworks.md",
-      "last_checked_at": "2026-11-24T01:47:01.160775+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.777452+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://www.wyeworks.com/careers/"
     },
@@ -9116,7 +9116,7 @@
       "region_hint": "europe",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/xp-inc.md",
-      "last_checked_at": "2026-11-24T01:47:01.400083+00:00",
+      "last_checked_at": "2026-11-29T21:52:54.815158+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from www.xpi.com.br"
     },
@@ -9177,7 +9177,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/zamp.md",
-      "last_checked_at": "2026-11-24T01:47:01.525766+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.037832+00:00",
       "discovery_status": "unresolved",
       "discovery_error": "BlockedError: HTTP 403 from zamp.com.br"
     },
@@ -9214,7 +9214,7 @@
       "region_hint": "other",
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/zeit-io.md",
-      "last_checked_at": "2026-11-24T01:47:01.689605+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.052680+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://zeit.io/en/blog"
     },
@@ -9238,7 +9238,7 @@
       "region_hint": "other",
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/zolar.md",
-      "last_checked_at": "2026-11-24T01:47:01.781369+00:00",
+      "last_checked_at": "2026-11-29T21:52:55.077473+00:00",
       "discovery_status": "needs_adapter",
       "canonical_careers_url": "https://zolar.de/"
     },
