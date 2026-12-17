@@ -350,9 +350,15 @@ async def crawl_discover(fetch, *, limit: int = 300, exclude: Iterable[tuple[str
         if time.monotonic() > scan_deadline:
             result.failures.append("scan budget reached before all sampled hosts")
             break
-        found = await scan_target(fetch, result.index, target, max_pages=max_pages, max_urls=max_urls,
-                                  max_tenants=max_tenants, exclude=excluded, rng=rng, sleep=sleep,
-                                  deadline=scan_deadline, failures=result.failures)
+        try:
+            found = await asyncio.wait_for(
+                scan_target(fetch, result.index, target, max_pages=max_pages, max_urls=max_urls,
+                            max_tenants=max_tenants, exclude=excluded, rng=rng, sleep=sleep,
+                            deadline=scan_deadline, failures=result.failures),
+                max(1.0, scan_deadline - time.monotonic()) + 5)
+        except TimeoutError:
+            result.failures.append(f"{target.pattern}: scan budget reached")
+            continue
         for candidate in found:
             if candidate.key not in seen:
                 seen.add(candidate.key)
@@ -367,14 +373,20 @@ async def crawl_discover(fetch, *, limit: int = 300, exclude: Iterable[tuple[str
         remaining = limit - len(result.records)
         batch: list[Candidate] = []
         # Round-robin so no single ATS consumes the probe budget.
-        while len(batch) < 4 * remaining and queues:
+        while len(batch) < min(60, 4 * remaining) and queues:
             for kind in list(queues):
                 batch.append(queues[kind].popleft())
                 if not queues[kind]:
                     del queues[kind]
-                if len(batch) >= 4 * remaining:
+                if len(batch) >= min(60, 4 * remaining):
                     break
-        outcomes = await asyncio.gather(*(probe(fetch, c, gate, probe_timeout) for c in batch))
+        budget = max(1.0, min(60.0, deadline - time.monotonic()))
+        try:
+            outcomes = await asyncio.wait_for(
+                asyncio.gather(*(probe(fetch, c, gate, probe_timeout) for c in batch)), budget)
+        except TimeoutError:
+            result.failures.append("probe budget reached before all candidates")
+            break
         result.probed += len(batch)
         for candidate, (count, error) in zip(batch, outcomes, strict=True):
             if count is None:
