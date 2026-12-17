@@ -9,6 +9,8 @@ from pathlib import Path
 from .ats import collect_ats
 from .feeds import collect_feed
 from .filtering import classify
+from .geektrust import collect_geektrust
+from .hirist import collect_hirist
 from .http import BlockedError, Fetcher
 from .models import Source, SourceResult, now_iso
 from .portals import collect_portal
@@ -29,6 +31,10 @@ async def collect_one(source: Source, fetch: Fetcher) -> SourceResult:
                 await collect_feed(source, fetch, result)
             elif source.kind == "jobspy":
                 await collect_portal(source, result)
+            elif source.kind == "geektrust":
+                await collect_geektrust(source, fetch, result)
+            elif source.kind == "hirist":
+                await collect_hirist(source, fetch, result)
             else:
                 await collect_web(source, fetch, result)
     except BlockedError as exc:

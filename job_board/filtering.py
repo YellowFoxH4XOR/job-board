@@ -57,10 +57,12 @@ def workplace(value: str | None, location: str = "", description: str = "") -> s
         return "hybrid"
     if explicit in {"remote", "telecommute", "telecommuting"}:
         return "remote"
+    if re.search(r"\b(?:fully|100%)\s*remote\b|\bremote[- ]first\b|\bwork[- ]from[- ]home job\b", description, re.I):
+        return "remote"
     text = f"{location} {description[:600]}"
     if re.search(r"\bhybrid\b", location, re.I):
         return "hybrid"
-    if re.search(r"\b(remote|work from home|home.based|fully distributed)\b", text, re.I):
+    if re.search(r"\b(remote|work from home|home.based|fully distributed|distributed (?:company|workforce|team)|work from anywhere)\b", text, re.I):
         return "remote"
     if re.search(r"\b(on.site|office.based)\b", location, re.I):
         return "onsite"

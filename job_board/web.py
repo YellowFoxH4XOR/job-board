@@ -246,11 +246,14 @@ def has_no_openings(soup: BeautifulSoup) -> bool:
     if jobs is not None:
         return len(jobs) == 0
     visible = plain(soup.get_text(" ", strip=True)).replace("’", "'")
-    return bool(re.search(
+    if re.search(
         r"\bno (?:current(?:ly)? |open |available )?(?:job openings|openings|positions|roles|vacancies)\b|"
         r"\b(?:don't|do not|doesn't|does not) have (?:any )?(?:job openings|open roles|open positions)\b|"
         r"\bnot (?:currently )?hiring\b|\bOpen Positions\s*\(\s*0\s*\)", visible, re.I,
-    ))
+    ):
+        return True
+    # A board that lists only a general "Open application" entry advertises a talent pool, not a vacancy.
+    return bool(re.search(r"\bOpen application\b", visible, re.I))
 
 
 def listing_jobs(soup: BeautifulSoup, base_url: str, source: Source) -> list[Job]:
@@ -274,6 +277,27 @@ def listing_jobs(soup: BeautifulSoup, base_url: str, source: Source) -> list[Job
                     valid_through=record.get("application_deadline"), employment_type=record.get("employment_type"),
                     application_url=application,
                     salary={"text": record["compensation_tier_summary"]} if record.get("compensation_tier_summary") else None))
+    # Automattic embeds its Greenhouse-sourced listings as ghJobsData in the public jobs page.
+    if "automattic.com" in (urlsplit(base_url).hostname or ""):
+        decoder = json.JSONDecoder()
+        marker = "const ghJobsData = "
+        for script in soup.select("script"):
+            text = script.string or script.get_text()
+            at = text.find(marker)
+            if at < 0:
+                continue
+            try:
+                records, _ = decoder.raw_decode(text[at + len(marker):])
+            except ValueError:
+                continue
+            for record in records if isinstance(records, list) else []:
+                if not isinstance(record, dict) or not record.get("title") or not record.get("href"):
+                    continue
+                description = plain(record.get("content"))
+                jobs.append(make_job(source, record.get("id") or record["href"], record["title"],
+                    source.company, record["href"], description=description,
+                    workplace_type=workplace(None, "", description),
+                    application_url=record["href"]))
     return jobs
 
 

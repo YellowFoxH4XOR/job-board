@@ -18,16 +18,17 @@ The workflow starts at **20:00 IST / 14:30 UTC** daily. GitHub may delay schedul
 
 ## What is collected
 
-The seed registry includes Weekday, Instahyre, major portals (LinkedIn, Indeed, Naukri, Glassdoor), India/startup/specialist boards, remote feeds, and direct employers including **Railway, Supabase, Automattic, HighLevel, GitLab, Cal.com, Todoist, Tiger Data, Temporal, and CrowdStrike**.
+The seed registry includes Weekday, Instahyre, major portals (LinkedIn, Indeed, Naukri), India/startup/specialist boards, remote feeds, and direct employers including **Railway, Supabase, Automattic, HighLevel, GitLab, Cal.com, Todoist, Tiger Data, Temporal, and CrowdStrike**.
 
 - Documented public ATS adapters: Greenhouse, Lever, Ashby, SmartRecruiters, Workable, enabled Personio XML, and Teamtailor RSS.
 - Public Workday career-site adapter; each tenant/site is tracked independently.
 - Public feeds: Remotive, Remote OK, 4dayweek.io, Jobicy, Himalayas, Working Nomads, and RSS/Atom.
+- Public board APIs: Geektrust per-role jobs API and Hirist category API (paginated listings).
 - HTML/JSON-LD, React Flight, and Homerun/Vue discovery for career pages and public boards. Configured JavaScript pages use isolated Chromium rendering, including public pagination controls; access-verification pages remain reported as blocked.
-- Isolated JobSpy processes for the four major portals, with a technology-role query matrix and bounded 200-record batches. Completed batches survive later timeouts. Descriptions are retained as supplied by the search response; per-job detail fetching is off by default to avoid losing an entire query to slow detail requests.
+- Isolated JobSpy processes for the configured major portals (LinkedIn, Indeed, Naukri), with a technology-role query matrix and bounded 200-record batches. Completed batches survive later timeouts. Descriptions are retained as supplied by the search response; per-job detail fetching is off by default to avoid losing an entire query to slow detail requests.
 - Automatic company discovery from the community-maintained [Remote In Tech](https://github.com/remoteintech/remote-jobs) profiles. Each full run refreshes directory metadata, recognizes direct ATS URLs, and checks up to 80 unresolved career sites (oldest checked first). Resolved sources join daily collection. Directory region/remote-policy labels are **hints, not proof of vacancy eligibility**.
 
-Edit `config/sources.yaml` and `config/employers.yaml` to add or tune sources. `config/watchlist.yaml` records gated/paid/unresolved sources and aliases; these are not silently counted as operational adapters.
+Edit `config/sources.yaml` and `config/employers.yaml` to add or tune sources. `config/watchlist.yaml` records gated/paid/unresolved sources and aliases; these are not silently counted as operational adapters. Currently watchlisted because collection is blocked without proxies or verification bypass: Glassdoor, foundit, Freshersworld, Startup.jobs, Remote.io, TryRemote, and Lifen.
 
 ## Coverage is explicit
 

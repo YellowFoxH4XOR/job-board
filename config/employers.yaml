@@ -3,7 +3,7 @@
 sources:
   - {id: railway, name: Railway, company: Railway, kind: generic, url: "https://railway.com/careers", max_details: 100}
   - {id: employer-supabase, name: Supabase, company: Supabase, kind: ashby, tenant: supabase, url: "https://jobs.ashbyhq.com/supabase"}
-  - {id: employer-automattic, name: Automattic, company: Automattic, kind: greenhouse, tenant: automatticcareers, url: "https://job-boards.greenhouse.io/automatticcareers"}
+  - {id: employer-automattic, name: Automattic, company: Automattic, kind: generic, url: "https://automattic.com/work-with-us/jobs/"}
   - {id: employer-highlevel, name: HighLevel, company: HighLevel, kind: lever, tenant: gohighlevel, url: "https://jobs.lever.co/gohighlevel"}
   - {id: employer-egnyte, name: Egnyte, company: Egnyte, kind: generic, url: "https://jobs.jobvite.com/egnyte/jobs"}
   - {id: employer-gitlab, name: GitLab, company: GitLab, kind: greenhouse, tenant: gitlab, url: "https://job-boards.greenhouse.io/gitlab"}
@@ -58,5 +58,4 @@ sources:
   - {id: employer-razorpay, name: Razorpay, company: Razorpay, kind: greenhouse, tenant: razorpaysoftwareprivatelimited, url: "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"}
   - {id: employer-freshworks, name: Freshworks, company: Freshworks, kind: smartrecruiters, tenant: Freshworks, url: "https://careers.smartrecruiters.com/Freshworks", timeout_seconds: 900}
   - {id: employer-salesforce, name: Salesforce, company: Salesforce, kind: workday, tenant: salesforce, url: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site", options: {site: External_Career_Site}, timeout_seconds: 1200}
-  - {id: employer-lifen, name: Lifen, company: Lifen, kind: generic, url: "https://www.welcometothejungle.com/fr/companies/lifen/jobs", options: {render: true}}
-  - {id: employer-sketch, name: Sketch, company: Sketch, kind: generic, url: "https://www.sketch.com/careers/", options: {render: true}}
+  - {id: employer-sketch, name: Sketch, company: Sketch, kind: generic, url: "https://www.sketch.com/careers/"}

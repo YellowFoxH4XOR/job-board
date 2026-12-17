@@ -7,6 +7,8 @@ from bs4 import BeautifulSoup
 from job_board.embedded import embedded_links, homerun_vacancies
 from job_board.feeds import collect_feed
 from job_board.filtering import classify, workplace
+from job_board.geektrust import collect_geektrust
+from job_board.hirist import collect_hirist
 from job_board.models import Source, SourceResult
 from job_board.web import has_no_openings, job_links, listing_jobs, parse_detail
 
@@ -43,6 +45,80 @@ def test_homerun_vue_data_is_not_mistaken_for_empty_placeholder():
 def test_true_empty_career_page_and_curly_apostrophe_are_recognized():
     assert has_no_openings(BeautifulSoup("<main>Sorry, we don’t have any job openings right now.</main>", "html.parser"))
     assert not has_no_openings(BeautifulSoup("<main>Don't see the right position? Join our mailing list.</main>", "html.parser"))
+
+
+def test_talent_pool_only_career_page_is_not_reported_unsupported():
+    sketch = "<main><h2>Open positions</h2><ol><li>Open application</li><li>Any team</li></ol></main>"
+    assert has_no_openings(BeautifulSoup(sketch, "html.parser"))
+    real = "<main><h2>Open positions</h2><ol><li>Senior Backend Engineer</li></ol></main>"
+    assert not has_no_openings(BeautifulSoup(real, "html.parser"))
+
+
+async def test_geektrust_api_lists_public_jobs_and_dedupes_roles():
+    class Fetch:
+        async def json(self, url):
+            assert "role=BACKEND" in url or "role=FRONTEND" in url
+            return [{
+                "companyName": "Excite Services", "companyTitle": "exciteservices",
+                "companyDefinition": "Engineering services company.",
+                "jobRoleId": "EXC-1", "jobTitle": "Backend SDE 3",
+                "yrsOfExp": {"min": 6, "max": 9}, "primaryTech": [{"name": "Python"}],
+                "jobLocations": [{"name": "Pune"}], "jobRemotePreference": "Open to Remote",
+                "salary": {"min": 0, "max": 0, "showToCandidates": False},
+            }]
+
+    source = Source(id="geektrust", name="Geektrust", kind="geektrust",
+                    url="https://www.geektrust.com/api/v2/jobs", options={"roles": ["BACKEND", "FRONTEND"]})
+    result = SourceResult(source=source)
+    await collect_geektrust(source, Fetch(), result)
+    assert len(result.jobs) == 1
+    job = result.jobs[0]
+    assert job.url == "https://www.geektrust.com/candidates/jobs/exciteservices/EXC-1"
+    assert job.company == "Excite Services"
+    assert job.location == "Pune"
+    assert job.experience == "6-9 years"
+    assert job.skills == ["Python"]
+    assert classify(job)[0]
+
+
+async def test_hirist_api_maps_location_skills_and_job_url():
+    class Fetch:
+        async def json(self, url):
+            assert "categoryId=1" in url and "page=0" in url
+            return {"data": [{
+                "id": 1689448, "title": "Senior Backend Engineer", "min": 5, "max": 8,
+                "locations": [{"name": "Chennai"}, {"name": "Bengaluru"}],
+                "tags": [{"name": "Python"}, {"name": "SQL"}], "workFromHome": 1,
+                "createdTime": 1797186600000,
+                "companyData": {"companyName": "Simplify Healthcare"},
+            }], "totalJobs": 1, "hasMore": False}
+
+    source = Source(id="hirist", name="Hirist", kind="hirist",
+                    url="https://gladiator.hirist.com/job/category/", options={"category_ids": [1]})
+    result = SourceResult(source=source)
+    await collect_hirist(source, Fetch(), result)
+    assert len(result.jobs) == 1
+    job = result.jobs[0]
+    assert job.url == "https://www.hirist.com/j/simplify-healthcare-senior-backend-engineer-1689448"
+    assert job.location == "Chennai; Bengaluru"
+    assert job.skills == ["Python", "SQL"]
+    assert job.workplace_type == "remote"
+    assert classify(job)[0]
+
+
+def test_automattic_embedded_ghjobsdata_is_parsed():
+    record = {"id": 5862239, "title": "Experienced Software Engineer", "slug": "experienced-software-engineer",
+              "href": "https://automattic.com/work-with-us/job/experienced-software-engineer/",
+              "content": "&lt;p&gt;We are looking for talented engineers worldwide at our distributed company.&lt;/p&gt;"}
+    content = f'<script>const ghJobsData = {json.dumps([record])};</script>'
+    source = Source(id="employer-automattic", name="Automattic", company="Automattic",
+                    kind="generic", url="https://automattic.com/work-with-us/jobs/")
+    jobs = listing_jobs(BeautifulSoup(content, "html.parser"), source.url, source)
+    assert len(jobs) == 1
+    assert jobs[0].url == record["href"]
+    assert "distributed company" in jobs[0].description
+    assert jobs[0].workplace_type == "remote"
+    assert classify(jobs[0])[0]
 
 
 def test_deel_flight_records_preserve_countries_and_job_identity():
