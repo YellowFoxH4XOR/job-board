@@ -14,6 +14,7 @@ from .http import BlockedError, Fetcher
 from .models import Job, Source, SourceResult, canonical_url, make_job, plain
 
 ATS_KINDS = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "workday", "personio"}
+RESERVED_TENANTS = {"www", "app", "oops", "jobs", "careers", "embed", "embed.html"}
 
 
 def detect_ats(url: str, *, name: str, source_id: str) -> Source | None:
@@ -48,7 +49,7 @@ def detect_ats(url: str, *, name: str, source_id: str) -> Source | None:
         kind, tenant, url = "personio", host.split(".")[0], f"https://{host}"
     elif host.endswith(".teamtailor.com"):
         kind, tenant, url = "teamtailor", host.split(".")[0], f"https://{host}"
-    if not kind or not tenant:
+    if not kind or not tenant or (kind in {"workable", "teamtailor", "personio"} and tenant.lower() in RESERVED_TENANTS):
         return None
     return Source(id=source_id, name=name, company=name, kind=kind, tenant=tenant,
                   url=url, options=options, group="employer", timeout_seconds=900)

@@ -919,23 +919,9 @@
       "remote_policy_hint": "remote-first",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/balena.md",
       "last_checked_at": "2026-12-17T12:16:17.679351+00:00",
-      "source": {
-        "id": "employer-balena",
-        "name": "Balena",
-        "kind": "workable",
-        "url": "https://apply.workable.com/oops",
-        "company": "Balena",
-        "tenant": "oops",
-        "group": "employer",
-        "enabled": true,
-        "max_pages": 100,
-        "max_details": 250,
-        "timeout_seconds": 900,
-        "options": {},
-        "discovery_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/balena.md"
-      },
-      "discovery_status": "ats_detected",
-      "last_planned_at": "2026-12-17T12:17:25.308116+00:00"
+      "discovery_status": "needs_revalidation",
+      "last_planned_at": "2026-12-17T12:17:25.308116+00:00",
+      "needs_revalidation": true
     },
     {
       "slug": "balsamiq",
@@ -2723,23 +2709,9 @@
       "remote_policy_hint": "remote-friendly",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/elsewhen.md",
       "last_checked_at": "2026-12-17T12:16:17.679949+00:00",
-      "source": {
-        "id": "employer-elsewhen",
-        "name": "Elsewhen",
-        "kind": "teamtailor",
-        "url": "https://www.teamtailor.com",
-        "company": "Elsewhen",
-        "tenant": "www",
-        "group": "employer",
-        "enabled": true,
-        "max_pages": 100,
-        "max_details": 250,
-        "timeout_seconds": 900,
-        "options": {},
-        "discovery_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/elsewhen.md"
-      },
-      "discovery_status": "ats_detected",
-      "last_planned_at": "2026-12-17T12:17:25.308116+00:00"
+      "discovery_status": "needs_revalidation",
+      "last_planned_at": "2026-12-17T12:17:25.308116+00:00",
+      "needs_revalidation": true
     },
     {
       "slug": "embraer",
@@ -4811,23 +4783,9 @@
       "region_hint": "europe",
       "remote_policy_hint": "hybrid",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/lifen.md",
-      "source": {
-        "id": "employer-lifen",
-        "name": "Lifen",
-        "kind": "generic",
-        "url": "https://www.lifen.fr/carrieres",
-        "company": "Lifen",
-        "tenant": null,
-        "group": "employer",
-        "enabled": true,
-        "max_pages": 100,
-        "max_details": 250,
-        "timeout_seconds": 600,
-        "options": {},
-        "discovery_url": null
-      },
-      "discovery_status": "curated_override",
-      "last_planned_at": "2026-12-17T12:17:25.308116+00:00"
+      "discovery_status": "needs_revalidation",
+      "last_planned_at": "2026-12-17T12:17:25.308116+00:00",
+      "needs_revalidation": true
     },
     {
       "slug": "lightspeed",
@@ -6234,23 +6192,9 @@
       "remote_policy_hint": "fully-remote",
       "directory_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/phantombuster.md",
       "last_checked_at": "2026-11-01T19:01:52.749119+00:00",
-      "source": {
-        "id": "employer-phantombuster",
-        "name": "PhantomBuster",
-        "kind": "teamtailor",
-        "url": "https://app.teamtailor.com",
-        "company": "PhantomBuster",
-        "tenant": "app",
-        "group": "employer",
-        "enabled": true,
-        "max_pages": 100,
-        "max_details": 250,
-        "timeout_seconds": 900,
-        "options": {},
-        "discovery_url": "https://github.com/remoteintech/remote-jobs/blob/main/src/companies/phantombuster.md"
-      },
-      "discovery_status": "ats_detected",
-      "last_planned_at": "2026-12-17T12:17:25.308116+00:00"
+      "discovery_status": "needs_revalidation",
+      "last_planned_at": "2026-12-17T12:17:25.308116+00:00",
+      "needs_revalidation": true
     },
     {
       "slug": "picpay",

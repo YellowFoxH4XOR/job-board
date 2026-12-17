@@ -59,4 +59,3 @@ sources:
   - {id: employer-freshworks, name: Freshworks, company: Freshworks, kind: smartrecruiters, tenant: Freshworks, url: "https://careers.smartrecruiters.com/Freshworks", timeout_seconds: 900}
   - {id: employer-salesforce, name: Salesforce, company: Salesforce, kind: workday, tenant: salesforce, url: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site", options: {site: External_Career_Site}, timeout_seconds: 1200}
   - {id: employer-sketch, name: Sketch, company: Sketch, kind: generic, url: "https://www.sketch.com/careers/"}
-  - {id: employer-lifen, name: Lifen, company: Lifen, kind: generic, url: "https://www.lifen.fr/carrieres"}
