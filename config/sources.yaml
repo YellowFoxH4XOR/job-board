@@ -82,7 +82,7 @@ sources:
         - https://www.instahyre.com/frontend-development-jobs/
         - https://www.instahyre.com/data-science-analytics-jobs/
         - https://www.instahyre.com/remote-software-engineering-jobs/
-  - {id: cutshort, name: Cutshort, kind: generic, group: board, url: "https://cutshort.io/jobs/software-engineer-jobs", max_details: 400}
+  - {id: cutshort, name: Cutshort, kind: generic, group: board, url: "https://cutshort.io/jobs/software-engineering-jobs", max_details: 400, options: {direct_only: true}}
   - {id: hirist, name: Hirist, kind: hirist, group: board, url: "https://gladiator.hirist.com/job/category/", options: {category_ids: [1], page_size: 20}}
   - {id: wellfound, name: Wellfound India, kind: generic, group: board, url: "https://wellfound.com/location/india", max_details: 400}
   - {id: builtin, name: Built In India, kind: generic, group: board, url: "https://builtin.com/jobs/as/india", max_details: 400}
@@ -94,10 +94,20 @@ sources:
   - {id: apna, name: apna, kind: generic, group: board, url: "https://apna.co/jobs/software-engineering-jobs"}
   - {id: yc, name: YC Work at a Startup, kind: generic, group: board, url: "https://www.ycombinator.com/jobs/location/india"}
   - {id: nodesk, name: NoDesk, kind: generic, group: board, url: "https://nodesk.co/remote-jobs/"}
-  - {id: foundit, name: foundit, kind: generic, group: board, url: "https://www.foundit.in/search/software-developer-jobs-in-india", max_details: 400}
+  - id: foundit
+    name: foundit via Serper
+    kind: serper
+    group: feed
+    url: https://www.foundit.in/
+    options: {queries: [software developer, data engineer, devops engineer]}
   - {id: freshersworld, name: Freshersworld, kind: generic, group: board, url: "https://www.freshersworld.com/jobs/category/it-software-job-vacancies"}
-  - {id: startupjobs, name: Startup.jobs, kind: generic, group: board, url: "https://startup.jobs/locations/india"}
-  - {id: remoteio, name: Remote.io India, kind: generic, group: board, url: "https://remote.io/remote-jobs/india", options: {render: true, render_details: true, render_wait_selector: 'a[href*="-at-"]'}}
+  - id: startupjobs
+    name: Startup Jobs
+    kind: startupjobs
+    group: feed
+    url: https://startup.jobs/feeds/jobs
+    options: {feeds: ["role=engineering", "role=software-engineer", "workplace=remote"]}
+  - {id: remoteio, name: Remote.io India, kind: remoteio, group: board, url: "https://remote.io/sitemap-active-jobs.xml", max_details: 80}
   - {id: tryremote, name: TryRemote, kind: generic, group: board, url: "https://tryremote.com/"}
   - {id: javascriptjobs, name: JavaScript.jobs, kind: generic, group: board, url: "https://javascript.jobs/remote"}
   - {id: web3career, name: Web3.career, kind: generic, group: board, url: "https://web3.career/web3-jobs-india"}
@@ -138,10 +148,8 @@ sources:
     timeout_seconds: 2400
     options: {queries: *queries, results_per_query: 1000, pace_seconds: 0.8}
   - id: glassdoor
-    name: Glassdoor India
-    kind: jobspy
-    tenant: glassdoor
-    group: portal
+    name: Glassdoor India via Serper
+    kind: serper
+    group: feed
     url: https://www.glassdoor.co.in/
-    timeout_seconds: 2100
-    options: {queries: *queries, results_per_query: 1000, query_timeout_seconds: 150}
+    options: {queries: [software engineer, full stack developer, data scientist]}

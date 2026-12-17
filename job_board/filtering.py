@@ -128,7 +128,7 @@ def classify(job: Job) -> tuple[bool, str]:
         )
         anywhere = re.search(
             r"(?:work\s+(?:from\s+)?anywhere(?:\s+in the world)?\b|hire (?:globally|worldwide)|"
-            r"remote[,;:\s]+any location|"
+            r"hire and work from all over the world|remote[,;:\s]+any location|"
             r"remote (?:opportunities )?(?:globally|worldwide)|no restrictions on location|"
             r"never place restrictions on location|"
             r"(?:looking for|seeking|recruiting|hiring)[^.;\n]{0,130}(?:engineers|developers|candidates|talent)[^.;\n]{0,70}worldwide)", job.description, re.I,

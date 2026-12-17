@@ -6,7 +6,7 @@ import logging
 from collections import Counter
 from pathlib import Path
 
-from .api_feeds import collect_adzuna, collect_jooble
+from .api_feeds import collect_adzuna, collect_jooble, collect_serper
 from .ats import collect_ats
 from .feeds import collect_feed
 from .filtering import classify
@@ -16,10 +16,11 @@ from .http import BlockedError, Fetcher
 from .models import Source, SourceResult, now_iso
 from .naukri_api import collect_naukri_api
 from .portals import collect_portal
+from .remoteio import collect_remoteio
 from .web import ATS_KINDS, collect_web
 
 LOG = logging.getLogger(__name__)
-FEED_KINDS = {"remotive", "remoteok", "fourdayweek", "himalayas", "workingnomads", "jobicy", "rss", "teamtailor"}
+FEED_KINDS = {"remotive", "remoteok", "fourdayweek", "himalayas", "workingnomads", "jobicy", "rss", "teamtailor", "startupjobs"}
 
 
 async def collect_one(source: Source, fetch: Fetcher) -> SourceResult:
@@ -33,6 +34,10 @@ async def collect_one(source: Source, fetch: Fetcher) -> SourceResult:
                 await collect_feed(source, fetch, result)
             elif source.kind == "jobspy":
                 await collect_portal(source, result)
+            elif source.kind == "serper":
+                await collect_serper(source, fetch, result)
+            elif source.kind == "remoteio":
+                await collect_remoteio(source, fetch, result)
             elif source.kind == "adzuna":
                 await collect_adzuna(source, fetch, result)
             elif source.kind == "jooble":

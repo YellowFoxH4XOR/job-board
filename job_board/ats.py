@@ -52,7 +52,8 @@ async def collect_ats(source: Source, fetch: Fetcher, result: SourceResult) -> N
             result.partial("Lever page budget reached")
     elif source.kind == "ashby":
         try:
-            data = await fetch.json(f"https://api.ashbyhq.com/posting-api/job-board/{tenant}?includeCompensation=true")
+            data = await fetch.json(f"https://api.ashbyhq.com/posting-api/job-board/{tenant}?includeCompensation=true",
+                                    escalate=False)
         except httpx.HTTPStatusError as exc:
             if exc.response.status_code != 404:
                 raise

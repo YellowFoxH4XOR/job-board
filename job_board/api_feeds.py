@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import os
-from urllib.parse import quote, urlencode
+import re
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
-from .filtering import workplace
+import httpx
+
+from .filtering import CLOSED, workplace
 from .http import BlockedError, Fetcher
 from .models import Source, SourceResult, make_job, plain
 
@@ -40,6 +43,90 @@ def settle(result: SourceResult) -> None:
     """A source whose every request failed produced nothing, so it is not a partial success."""
     if result.errors and not result.jobs:
         result.status = "failed"
+
+
+def _portal_id(portal: str, link: str) -> str | None:
+    parts = urlsplit(link)
+    if parts.scheme != "https" or parts.username is not None:
+        return None
+    if portal == "foundit" and parts.netloc in {"foundit.in", "www.foundit.in"}:
+        if parts.path.startswith("/job/"):
+            key = parts.path.rstrip("/").rsplit("-", 1)[-1]
+            if key.isdigit():
+                return key
+    if portal == "glassdoor" and parts.netloc in {
+        "glassdoor.com", "www.glassdoor.com", "glassdoor.co.in", "www.glassdoor.co.in",
+    }:
+        if not parts.path.lower().startswith(("/job-listing/", "/partner/joblisting.htm", "/joblisting/")):
+            return None
+        params = parse_qs(parts.query)
+        for name in ("jl", "jobListingId"):
+            if name in params and params[name][0].isdigit():
+                return params[name][0]
+    return None
+
+
+_PORTAL_SEARCH = {
+    "foundit": ("foundit.in/job/", re.compile(
+        r"(?P<title>.+?) with (?P<experience>[\d.+ -]+ years?) of experience at "
+        r"(?P<company>.+) in (?P<location>.+)", re.I)),
+    "glassdoor": ("glassdoor.co.in/job-listing/", re.compile(
+        r"(?P<company>.+?) (?:is )?hiring (?P<title>.+?) job in (?P<location>.+)", re.I)),
+}
+
+
+async def collect_serper(source: Source, fetch: Fetcher, result: SourceResult) -> None:
+    result.coverage_scope = "Serper Google Search; first page per India query, indexed portal links only"
+    (key,) = require_credentials(result, "SERPER_API_KEY")
+    site, pattern = _PORTAL_SEARCH[source.id]
+    result.partial("Search index only; vacancy availability not independently verified")
+    indexed = 0
+    seen = set()
+    for query in queries(source)[:source.max_pages]:
+        # Authenticated requests must not go through relays, redirects or the shared page cache.
+        try:
+            response = await fetch.client.post(
+                "https://google.serper.dev/search", follow_redirects=False,
+                headers={"X-API-KEY": key},
+                json={"q": f'site:{site} "{query}" India', "gl": "in", "hl": "en", "num": 10},
+            )
+            if response.status_code in {401, 402, 403, 429}:
+                raise BlockedError(f"Serper access or quota denied (HTTP {response.status_code})")
+            response.raise_for_status()
+            data = response.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            result.errors.append(f"Serper query failed: {query}: {type(exc).__name__}")
+            continue
+        if not isinstance(data.get("organic"), list):
+            result.errors.append(f"Serper returned no organic result list: {query}")
+            continue
+        result.pages_fetched += 1
+        indexed += len(data["organic"])
+        for row in data["organic"]:
+            link = row.get("link") or ""
+            job_id = _portal_id(source.id, link)
+            if not job_id or job_id in seen:
+                continue
+            heading = plain(row.get("title"))
+            snippet = plain(row.get("snippet"))
+            if CLOSED.search(snippet) or re.search(r"position closed|job expired|no longer accepting", heading, re.I):
+                continue
+            heading = re.sub(r"\s+[-–|]\s+(?:Glassdoor|foundit(?:\.in)?)$", "", heading, flags=re.I)
+            match = pattern.fullmatch(heading)
+            if not match or "..." in heading or "…" in heading:
+                continue
+            seen.add(job_id)
+            location = match["location"]
+            result.jobs.append(make_job(
+                source, job_id, match["title"], match["company"], link,
+                location=location, application_url=link, description=snippet,
+                workplace_type=workplace(None, location, snippet),
+                experience=match.groupdict().get("experience"),
+            ))
+    if not result.pages_fetched:
+        result.status = "failed"
+    else:
+        result.warn(f"Serper returned {indexed} search results; {len(seen)} distinct parseable job links")
 
 
 async def collect_adzuna(source: Source, fetch: Fetcher, result: SourceResult) -> None:

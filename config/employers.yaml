@@ -50,7 +50,7 @@ sources:
   - {id: employer-rtcamp, name: rtCamp, company: rtCamp, kind: generic, url: "https://careers.rtcamp.com/"}
   - {id: employer-multidots, name: Multidots, company: Multidots, kind: generic, url: "https://careers.multidots.com/"}
   - {id: employer-37signals, name: 37signals, company: 37signals, kind: generic, url: "https://37signals.com/jobs"}
-  - {id: employer-buffer, name: Buffer, company: Buffer, kind: generic, url: "https://buffer.com/journey"}
+  - {id: employer-buffer, name: Buffer, company: Buffer, kind: ashby, tenant: buffer, url: "https://jobs.ashbyhq.com/buffer"}
   - {id: employer-appwrite, name: Appwrite, company: Appwrite, kind: generic, url: "https://appwrite.io/company"}
   - {id: employer-discourse, name: Discourse, company: Discourse, kind: generic, url: "https://www.discourse.org/jobs"}
   - {id: employer-ghost, name: Ghost, company: Ghost, kind: generic, url: "https://careers.ghost.org/"}

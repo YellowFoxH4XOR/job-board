@@ -11,6 +11,8 @@ class Direct:
         self.status = status
 
     async def request(self, method, url, **_):
+        if url.endswith("/robots.txt"):
+            return httpx.Response(200, text="User-agent: *\nAllow: /", request=httpx.Request(method, url))
         return httpx.Response(self.status, text="<html>Access Denied</html>",
                               request=httpx.Request(method, url))
 
@@ -46,6 +48,20 @@ def fetcher(tmp_path, monkeypatch):
 
     monkeypatch.setattr("job_board.proxies.refresh", no_refresh)
     yield instance
+
+
+async def test_robots_denial_never_retries_the_page(fetcher, monkeypatch):
+    calls = []
+
+    async def rules(method, url, **_):
+        calls.append(url)
+        return httpx.Response(200, text="User-agent: *\nDisallow: /private", request=httpx.Request(method, url))
+
+    monkeypatch.setattr(fetcher.client, "request", rules)
+    with pytest.raises(BlockedError, match="robots.txt"):
+        await fetcher.request("https://blocked.test/private", html=True)
+    assert calls == ["https://blocked.test/robots.txt"]
+    assert not fetcher.impersonator.calls
 
 
 def visits(fetcher):

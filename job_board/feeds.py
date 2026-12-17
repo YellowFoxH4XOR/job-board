@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import json
+import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from urllib.parse import urlencode
+
+import httpx
 
 from .filtering import workplace
 from .http import Fetcher
@@ -103,6 +106,16 @@ async def collect_feed(source: Source, fetch: Fetcher, result: SourceResult) -> 
                 posted_at=item.get("pub_date"), application_url=item["url"]))
     elif kind == "jobicy":
         await collect_jobicy(source, fetch, result)
+    elif kind == "startupjobs":
+        result.coverage_scope = "Startup Jobs RSS: up to 50 recent listings per selected feed, last 14 days"
+        for query in source.options["feeds"][:source.max_pages]:
+            feed = source.model_copy(update={"url": f"{source.url}?{query}"})
+            try:
+                await collect_rss(feed, fetch, result)
+            except (ET.ParseError, ValueError, httpx.HTTPError) as exc:
+                result.errors.append(f"Startup Jobs feed {query}: {type(exc).__name__}: {str(exc)[:200]}")
+        if not result.pages_fetched:
+            raise ValueError("No readable Startup Jobs feeds")
     elif kind in {"rss", "teamtailor"}:
         await collect_rss(source, fetch, result)
     else:
@@ -159,7 +172,12 @@ async def collect_rss(source: Source, fetch: Fetcher, result: SourceResult) -> N
         url = source.url
         if source.kind == "teamtailor":
             url = f"{source.url.rstrip('/')}/jobs.rss?offset={page * 100}&per_page=100"
-        root = ET.fromstring(await fetch.text(url))
+        if source.kind == "startupjobs":
+            root = ET.fromstring(await fetch.text(url, escalate=False))
+            if root.find("channel") is None:
+                raise ValueError("Expected a Startup Jobs RSS channel")
+        else:
+            root = ET.fromstring(await fetch.text(url))
         result.pages_fetched += 1
         items = [x for x in root.iter() if x.tag.split("}")[-1] in {"item", "entry"}]
         for item in items:
@@ -169,20 +187,29 @@ async def collect_rss(source: Source, fetch: Fetcher, result: SourceResult) -> N
                 job_url = next((x.attrib.get("href", "") for x in item.iter() if x.tag.split("}")[-1] == "link"), "")
             if not job_url:
                 continue
-            description = plain(xml_value(item, "encoded", "description", "content", "summary"))
+            raw_description = xml_value(item, "encoded", "description", "content", "summary")
+            description = plain(raw_description)
             company = source.company or xml_value(item, "company", "company_name")
             # Several remote feeds encode company in the title: Company: Role.
-            if not company and ": " in title:
+            if not company and ": " in title and source.kind != "startupjobs":
                 company, title = title.split(": ", 1)
             if not company and " at " in title:
                 title, company = title.rsplit(" at ", 1)
             location = plain(xml_value(item, "location", "region", "country", "jobLocation"))
-            if not location:
-                import re
+            salary = None
+            if source.kind == "startupjobs":
+                # Startup Jobs separates the excerpt from a final "location · salary" line.
+                excerpt, separator, footer = raw_description.strip().replace("\r\n", "\n").rpartition("\n\n")
+                if separator:
+                    place, _, pay = footer.partition(" · ")
+                    location = plain(place)
+                    description = plain(excerpt)
+                    salary = {"text": plain(pay)} if pay else None
+            elif not location:
                 match = re.search(r"(?:location|headquarters|region)\s*:\s*([^\n.;]{2,100})", description, re.I)
                 location = match[1] if match else ""
             result.jobs.append(make_job(source, xml_value(item, "guid", "id") or job_url, title,
-                company or "Not specified", job_url, description=description, location=location,
+                company or "Not specified", job_url, description=description, location=location, salary=salary,
                 workplace_type=workplace("remote" if source.options.get("remote_only") else xml_value(item, "remote_status"), location, description),
                 posted_at=xml_value(item, "pubDate", "published", "updated") or None,
                 application_url=job_url))

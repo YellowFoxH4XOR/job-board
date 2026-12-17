@@ -64,6 +64,12 @@ class Fetcher:
     async def request(self, url: str, *, method: str = "GET", data: dict | None = None,
                       html: bool = False, cache: bool = True, headers: dict | None = None,
                       escalate: bool = True) -> httpx.Response:
+        parts = urlsplit(url)
+        if parts.scheme not in {"http", "https"} or not parts.hostname:
+            raise ValueError(f"Not an HTTP URL: {url}")
+        # A robots refusal is final, not a transport error to retry another way.
+        if html:
+            await self.check_robots(url)
         try:
             return await self._direct(url, method=method, data=data, html=html, cache=cache,
                                       headers=headers)
@@ -153,10 +159,6 @@ class Fetcher:
     async def _direct(self, url: str, *, method: str, data: dict | None,
                       html: bool, cache: bool, headers: dict | None = None) -> httpx.Response:
         parts = urlsplit(url)
-        if parts.scheme not in {"http", "https"} or not parts.hostname:
-            raise ValueError(f"Not an HTTP URL: {url}")
-        if html:
-            await self.check_robots(url)
         key = hashlib.sha256(f"{method}:{url}:{json.dumps(data, sort_keys=True)}".encode()).hexdigest()
         if cache and key in self.memory:
             return self.memory[key]
@@ -228,7 +230,7 @@ class Fetcher:
             if origin not in self.robots:
                 parser = RobotFileParser()
                 try:
-                    r = await self.request(f"{origin}/robots.txt", cache=False)
+                    r = await self.request(f"{origin}/robots.txt", cache=False, escalate=False)
                     parser.parse(r.text.splitlines())
                 except httpx.HTTPStatusError as exc:
                     if exc.response.status_code == 404:

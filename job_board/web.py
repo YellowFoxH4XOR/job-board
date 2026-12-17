@@ -180,6 +180,17 @@ def parse_detail(html: str, url: str, source: Source) -> list[Job]:
             for job in jobs:
                 job.status = "closed"
         return jobs
+    if urlsplit(url).hostname == "cutshort.io" and urlsplit(url).path.startswith("/job/"):
+        meta = soup.select_one('meta[property="og:title"]')
+        heading = meta.get("content", "") if meta else soup.title.get_text(strip=True) if soup.title else ""
+        match = re.fullmatch(r"(.+?) is hiring (.+) job in (.+?) \| Cutshort", heading, re.I)
+        if match:
+            company, title, location = match.groups()
+            main = soup.find("main")
+            summary = soup.select_one('meta[name="description"]')
+            description = main.get_text("\n", strip=True) if main else summary.get("content", "") if summary else ""
+            return [make_job(source, url, title, company, url, location=location,
+                             description=description[:60000], application_url=url)]
     title_tag = soup.find("h1")
     title = title_tag.get_text(" ", strip=True) if title_tag else ""
     if not title:
@@ -338,12 +349,11 @@ def job_links(soup: BeautifulSoup, base: str) -> tuple[list[str], list[str]]:
         patterns = {
             "nodesk.co": r"^/remote-jobs/[^/]{24,}/?$",
             "tryremote.com": r"^/remote-jobs/\d+-",
-            "remote.io": r"^/remote-jobs/[^/]+/[^/]+-\d+/?$",
             "datajobs.com": r"/[^/]+/[^/]+Job~\d+$",
             "careers.kula.ai": r"^/[^/]+/\d+-",
             "jobs.ashbyhq.com": r"^/[^/]+/[0-9a-f-]{36}/?$",
             "apna.co": r"^/job/",
-            "cutshort.io": r"^/job/",
+            "cutshort.io": r"^/job/[^/]+-[a-z0-9]{8}/?$",
             "wellfound.com": r"^/jobs/\d+",
             "builtin.com": r"^/job/",
             "internshala.com": r"^/(?:job|internship)/detail/",
@@ -375,6 +385,7 @@ async def collect_web(source: Source, fetch: Fetcher, result: SourceResult) -> N
     from .feeds import collect_feed
 
     seeds = source.options.get("seed_urls") or [source.url]
+    direct_only = source.options.get("direct_only", False)
     queue = deque(seeds)
     visited = set()
     details_seen = set()
@@ -388,7 +399,7 @@ async def collect_web(source: Source, fetch: Fetcher, result: SourceResult) -> N
             continue
         visited.add(url)
         try:
-            response = await fetch.request(url, html=True)
+            response = await fetch.request(url, html=True, escalate=not direct_only)
         except Exception as exc:
             if isinstance(exc, BlockedError):
                 raise
@@ -455,7 +466,7 @@ async def collect_web(source: Source, fetch: Fetcher, result: SourceResult) -> N
                 break
             details_done += 1
             try:
-                detail_response = await fetch.request(detail_url, html=True)
+                detail_response = await fetch.request(detail_url, html=True, escalate=not direct_only)
                 detail_html = detail_response.text
                 jobs = parse_detail(detail_html, str(detail_response.url), source)
                 if not jobs and source.options.get("render_details"):

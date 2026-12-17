@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Full collection publishes to Git; smoke creates a preview artifact only"
+        description: "Full publishes to Git; smoke creates a preview; source-check tests the six repaired sources only"
         type: choice
-        options: [full, smoke]
+        options: [full, smoke, source-check]
         default: full
       new_employers:
         description: "Unresolved directory career pages to check for ATS discovery"
@@ -35,7 +35,58 @@ env:
   RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
+  source-check:
+    if: inputs.mode == 'source-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+        with:
+          version: "0.13.6"
+      - run: uv sync --frozen --no-dev
+      - name: Check public sources and Serper results without publishing
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: |
+          uv run --no-sync python - <<'PY'
+          import asyncio
+          import json
+          from job_board.collector import collect_one
+          from job_board.discovery import load_sources
+          from job_board.http import Fetcher
+
+          async def main():
+              sources = {s.id: s for path in ("config/sources.yaml", "config/employers.yaml")
+                         for s in load_sources(path)}
+              fetch = Fetcher()
+              failed = []
+              try:
+                  for name in ("foundit", "glassdoor", "startupjobs", "employer-buffer", "remoteio", "cutshort"):
+                      source = sources[name]
+                      source.max_details = min(source.max_details, 5)
+                      source.timeout_seconds = min(source.timeout_seconds, 60)
+                      result = await collect_one(source, fetch)
+                      print(json.dumps({"source": name, "status": result.status, "pages": result.pages_fetched,
+                                        "seen": result.jobs_seen, "kept": result.jobs_kept,
+                                        "warnings": result.warnings[:5], "errors": result.errors[:3],
+                                        "sample": [j.title for j in result.jobs[:2]]}))
+                      if result.status not in {"success", "partial"} or not result.pages_fetched or result.errors:
+                          failed.append(name)
+                      elif source.kind == "serper" and not result.jobs_seen:
+                          failed.append(name)
+              finally:
+                  await fetch.close()
+              if failed:
+                  raise SystemExit("Source checks failed: " + ", ".join(failed))
+
+          asyncio.run(main())
+          PY
+
   discover:
+    if: inputs.mode != 'source-check'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -124,6 +175,7 @@ jobs:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
+          SERPER_API_KEY: ${{ matrix.shard == 'feeds' && secrets.SERPER_API_KEY || '' }}
         run: uv run --no-dev job-board collect --shard "$SHARD"
       - name: Upload source checkpoints
         if: always()
