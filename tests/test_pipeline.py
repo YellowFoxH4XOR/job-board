@@ -5,8 +5,9 @@ import tarfile
 import pytest
 
 from job_board.discovery import deduplicate_sources, load_sources, read_directory_archive
+from job_board.feeds import collect_jobicy
 from job_board.models import Source, SourceResult, canonical_url, make_job
-from job_board.publish import merge_jobs, publish
+from job_board.publish import atomic_json, merge_jobs, publish
 
 
 def test_all_configured_sources_have_unique_ids():
@@ -71,7 +72,7 @@ def test_publish_preserves_last_good_snapshot_on_total_failure(tmp_path):
     with pytest.raises(RuntimeError, match="preserving"):
         publish(str(plan), str(results), root_dir=str(tmp_path))
     assert json.loads((tmp_path / "day.json").read_text()) == {"previous": True}
-    report = json.loads((tmp_path / "reports/latest.json").read_text())
+    report = json.loads((tmp_path / "run/failed-report.json").read_text())
     assert report["source_counts"] == {"failed": 1}
 
 
@@ -85,7 +86,57 @@ def test_partial_artifacts_use_ist_date_and_never_claim_complete(tmp_path):
     outcome = publish(str(plan), str(results), root_dir=str(tmp_path))
     assert outcome["date"] == "2026-11-01"
     assert not outcome["complete"]
-    assert (tmp_path / "data/2026-11-01.json").exists()
     snapshot = json.loads((tmp_path / "day.json").read_text())
     assert snapshot["job_count"] == 1
     assert snapshot["source_counts"]["failed"] == 1
+
+
+def test_publication_replaces_inactive_jobs_and_keeps_first_seen_across_url_changes(tmp_path):
+    source = Source(id="board", name="Board", kind="generic", url="https://example.com")
+    plan, results = fixture_plan(tmp_path, [source])
+    checkpoint = results / "source-board.json"
+    output = tmp_path / "day.json"
+
+    def listing(key, **kwargs):
+        return make_job(source, key, "Software Engineer", "Acme", f"https://example.com/{key}", **kwargs)
+
+    first = listing("1")
+    first.first_seen_at = "2025-04-01T00:00:00+00:00"
+    output.write_text(json.dumps({"jobs": [first.model_dump(), listing("gone").model_dump()]}))
+    changed = listing("1", application_url="https://example.com/new")
+    candidates = [changed, listing("closed", status="closed"), listing("old", valid_through="2000-01-01"),
+                  listing("pool", status="talent_pool")]
+    checkpoint.write_text(SourceResult(source=source, jobs=candidates).model_dump_json())
+    publish(str(plan), str(results), root_dir=str(tmp_path))
+    snapshot = json.loads(output.read_text())
+    assert snapshot["job_count"] == 1
+    job, = snapshot["jobs"]
+    assert job["id"] == changed.id and job["first_seen_at"] == first.first_seen_at
+    assert set(tmp_path.rglob("*.json")) == {plan, checkpoint, output}
+
+
+def test_oversize_output_preserves_old_snapshot_and_cleans_up(tmp_path):
+    path = tmp_path / "day.json"
+    path.write_text("{}")
+    with pytest.raises(RuntimeError, match="size limit"):
+        atomic_json(path, {"jobs": ["large"]}, max_bytes=10)
+    assert path.read_text() == "{}"
+    assert list(tmp_path.iterdir()) == [path]
+
+
+async def test_jobicy_rechecks_old_listings_before_reuse(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    source = Source(id="jobicy", name="Jobicy", kind="jobicy", url="https://jobicy.com/feed")
+    jobs = [make_job(source, i, "Software Engineer", "Acme", f"https://jobicy.com/jobs/{i}").model_dump()
+            for i in (1, 2, 3)]
+    (tmp_path / "day.json").write_text(json.dumps({"jobs": jobs}))
+
+    class Feed:
+        async def json(self, url):
+            if "status?" in url:
+                return {"jobs": [{"id": 1, "status": "active"}, {"id": 2, "status": "closed"}]}
+            return {"jobs": []}
+
+    result = SourceResult(source=source)
+    await collect_jobicy(source, Feed(), result)
+    assert [job.url for job in result.jobs] == ["https://jobicy.com/jobs/1"]

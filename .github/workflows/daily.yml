@@ -118,7 +118,7 @@ jobs:
             run/registry.json
             run/matrix.json
             state/proxies.json
-          retention-days: 7
+          retention-days: 1
 
   collect:
     needs: discover
@@ -155,11 +155,6 @@ jobs:
         with:
           name: collection-plan
           path: .
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: .cache
-          key: job-cache-${{ matrix.shard }}-${{ github.run_id }}
-          restore-keys: job-cache-${{ matrix.shard }}-
       - name: Restore proxy pool from plan
         run: mkdir -p state && (cp run/state/proxies.json state/proxies.json 2>/dev/null || true)
       - name: Refresh proxy pool for blocked portals
@@ -184,7 +179,7 @@ jobs:
           name: jobs-${{ matrix.shard }}
           path: run/results
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 1
 
   publish:
     needs: [discover, collect]
@@ -225,19 +220,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add day.json data reports state registry
+          git add day.json registry/discovered.json
           if ! git diff --cached --quiet; then
             git commit -m "data: daily India and remote job snapshot"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - name: Upload diagnostics and preview
-        if: always()
+      - name: Upload failure diagnostics or smoke preview
+        if: failure() || inputs.mode == 'smoke'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: collection-report
           path: |
-            reports
+            run/failed-report.json
             run/preview
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 1

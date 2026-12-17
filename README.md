@@ -1,18 +1,14 @@
 # India + remote technology jobs
 
-Daily, source-attributed JSON snapshots of technology jobs in India and fully remote jobs explicitly open to India or worldwide applicants.
+One daily-updated JSON file of technology jobs in India and fully remote jobs explicitly open to India or worldwide applicants.
 
 [![Checks](https://github.com/YellowFoxH4XOR/job-board/actions/workflows/ci.yml/badge.svg)](https://github.com/YellowFoxH4XOR/job-board/actions/workflows/ci.yml)
 [![Daily collection](https://github.com/YellowFoxH4XOR/job-board/actions/workflows/daily.yml/badge.svg)](https://github.com/YellowFoxH4XOR/job-board/actions/workflows/daily.yml)
 
 ## Outputs
 
-- [`day.json`](day.json): latest successful nonempty snapshot.
-- `data/YYYY-MM-DD.json`: daily snapshots, dated in **Asia/Kolkata**.
-- [`reports/latest.md`](reports/latest.md): readable source coverage and failures.
-- [`reports/latest.json`](reports/latest.json): machine-readable collection diagnostics.
-- `registry/discovered.json`: employer-discovery candidates and resolved ATS sources.
-- `state/first_seen.json`: stable first-observed timestamps, retained across missed runs.
+- [`day.json`](day.json): the only published jobs file. Each successful run replaces it with matching listings observed or reconfirmed as active, plus source coverage and errors. `first_seen_at` carries over from the previous snapshot while a job remains listed; a returning job starts a new streak.
+- `registry/discovered.json`: employer-discovery state, not a job archive.
 
 The workflow starts at **20:00 IST / 14:30 UTC** daily. GitHub may delay scheduled starts; publication happens after collection completes. Run it manually from **Actions → Daily job collection → Run workflow → full**. Smoke mode generates a preview artifact without replacing published snapshots.
 
@@ -50,7 +46,7 @@ To check the key and sample foundit, Glassdoor, Startup Jobs, Buffer, Remote.io 
 
 HTML discovery and keyword searches never claim exhaustive coverage. The collector never logs in and never solves CAPTCHAs: it only re-fingerprints, rotates free proxies and relays, which fails soft back to `blocked`. Missing records from failed/partial sources are **not confirmed closures**. Partial runs publish observed records and report gaps. A total failure or zero matching results preserves the last good `day.json`; diagnostics remain available as workflow artifacts.
 
-Known feed boundaries include Remotive's 24-hour delay, 4dayweek's up-to-48-hour delay, Jobicy's seven-day discovery window/three-hour delay, and RSS retention windows. Jobicy IDs are retained in the Actions cache and status-checked; cache loss means older unknown IDs cannot be recovered from its discovery feed.
+Known feed boundaries include Remotive's 24-hour delay, 4dayweek's up-to-48-hour delay, Jobicy's seven-day discovery window/three-hour delay, and RSS retention windows. Jobicy listings outside its feed window are kept only when present in the previous `day.json` and confirmed active by its status API.
 
 ## Filtering and record identity
 
@@ -83,6 +79,6 @@ For a full plan use `uv run job-board discover --mode full`. Optional `GITHUB_TO
 
 ## Operations
 
-Collection is sharded across GitHub-hosted runners and committed once. Workflows cannot overlap. Source checkpoints are uploaded even when a shard fails. Conditional HTTP caches retain ETag/Last-Modified responses; source crawl delays are respected. Dependencies are locked in `uv.lock`, and third-party Actions are pinned to commit SHAs.
+Collection is sharded across GitHub-hosted runners and committed once. Workflows cannot overlap. Checkpoints, previews and failure reports expire after one day. HTTP response caches are not uploaded between runs. Dependencies are locked in `uv.lock`, and third-party Actions are pinned to commit SHAs.
 
-Use the Actions run summary and `reports/latest.json` to inspect source failures or truncation before interpreting counts. Public repository schedules can be disabled by GitHub after extended inactivity; re-enable the workflow from Actions if necessary. Daily data commits ordinarily keep this repository active.
+Use the Actions run summary and `day.json`'s `sources` field to inspect source failures or truncation before interpreting counts. Public repository schedules can be disabled by GitHub after extended inactivity; re-enable the workflow from Actions if necessary. For a current-only checkout, clone with `git clone --depth 1`.

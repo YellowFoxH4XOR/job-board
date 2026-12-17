@@ -4,13 +4,14 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
+from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
 
 from .filtering import workplace
 from .http import Fetcher
-from .models import Source, SourceResult, make_job, plain
+from .models import Job, Source, SourceResult, make_job, now_iso, plain
 
 
 def timestamp(value) -> str | None:
@@ -123,39 +124,46 @@ async def collect_feed(source: Source, fetch: Fetcher, result: SourceResult) -> 
 
 
 async def collect_jobicy(source: Source, fetch: Fetcher, result: SourceResult) -> None:
-    # Persist known IDs, then status-check older entries instead of treating feed expiry as closure.
-    state_path = fetch.cache_dir.parent / "jobicy-history.json"
-    history = json.loads(state_path.read_text()) if state_path.exists() else {}
+    # Only current listings can outlive the discovery window, and only after a fresh status check.
+    previous: dict[str, Job] = {}
+    snapshot = Path("day.json")
+    if snapshot.exists():
+        for row in json.loads(snapshot.read_bytes())["jobs"]:
+            for ref in row["sources"]:
+                if ref["source_id"] == source.id:
+                    previous[ref["source_job_id"]] = Job.model_validate({**row, "sources": [ref], "url": ref["url"]})
+    listings = {}
     cursor = None
     for _ in range(source.max_pages):
         query = urlencode({"count": 100, **({"cursor": cursor} if cursor else {})})
         data = await fetch.json(f"{source.url}?{query}")
         result.pages_fetched += 1
         for item in data.get("jobs", []):
-            history[str(item["id"])] = item
+            listings[str(item["id"])] = item
         cursor = data.get("nextCursor")
         if not cursor:
             break
     else:
         result.partial("Jobicy cursor page budget reached")
     result.partial("Jobicy discovery covers the last 7 days, delayed 3 hours; older unknown IDs cannot be bootstrapped")
-    ids = list(history)
-    active = set()
+    ids = list(listings)
+    ids.extend(key for key in previous if key not in listings)
     for start in range(0, len(ids), 100):
         data = await fetch.json(f"https://jobicy.com/api/jobs/status?{urlencode({'ids': ','.join(ids[start:start + 100])})}")
         result.pages_fetched += 1
         for record in data.get("jobs", []):
+            if record.get("status") != "active":
+                continue
             key = str(record["id"])
-            if record.get("status") == "active":
-                active.add(key)
-            elif record.get("status") == "closed":
-                history.pop(key, None)
-    state_path.write_text(json.dumps(history, ensure_ascii=False))
-    for key in active:
-        item = history[key]
-        result.jobs.append(make_job(source, key, item["jobTitle"], item.get("companyName"), item["url"],
-            location=plain(item.get("jobGeo")), workplace_type="remote", description=plain(item.get("jobDescription")),
-            posted_at=item.get("pubDate"), employment_type=plain(item.get("jobType")), application_url=item["url"]))
+            if key in listings:
+                item = listings[key]
+                result.jobs.append(make_job(source, key, item["jobTitle"], item.get("companyName"), item["url"],
+                    location=plain(item.get("jobGeo")), workplace_type="remote", description=plain(item.get("jobDescription")),
+                    posted_at=item.get("pubDate"), employment_type=plain(item.get("jobType")), application_url=item["url"]))
+            elif key in previous:
+                job = previous[key]
+                job.last_seen_at = job.sources[0].collected_at = now_iso()
+                result.jobs.append(job)
 
 
 def xml_value(element: ET.Element, *names: str) -> str:

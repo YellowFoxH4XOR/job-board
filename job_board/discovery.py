@@ -130,10 +130,7 @@ async def discover(config_dir: str, output_dir: str, *, new_limit: int = 80, mod
     state_path = Path("registry/discovered.json")
     previous = json.loads(state_path.read_text()) if state_path.exists() else {"companies": []}
     old = {item["slug"]: item for item in previous.get("companies", [])}
-    report_path = Path("reports/latest.json")
-    last_results = json.loads(report_path.read_text()).get("sources", []) if report_path.exists() else []
-    invalid_sources = {r["source"]["id"] for r in last_results if r["status"] == "failed"
-                       and any(code in " ".join(r.get("errors", [])) for code in ("404", "410", "422"))}
+    invalid_sources = set(previous.get("invalid_sources", []))
     curated = {s.id: s for s in sources}
     curated_ids = set(curated)
     crawl_state = previous.get("crawl", {})

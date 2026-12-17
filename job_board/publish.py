@@ -7,7 +7,20 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .filtering import expired
 from .models import Job, Source, SourceResult, now_iso
+
+
+def _first_seen(path: Path) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    timestamps = {}
+    for job in json.loads(path.read_bytes())["jobs"]:
+        when = job["first_seen_at"]
+        timestamps[job["id"]] = when
+        for ref in job["sources"]:
+            timestamps[f"{ref['source_id']}:{ref['source_job_id']}"] = when
+    return timestamps
 
 
 def merge_jobs(jobs: list[Job], first_seen: dict[str, str], observed_at: str) -> list[Job]:
@@ -26,20 +39,23 @@ def merge_jobs(jobs: list[Job], first_seen: dict[str, str], observed_at: str) ->
         keys = [job.id] + [f"{r.source_id}:{r.source_job_id}" for r in job.sources]
         earliest = min([first_seen[k] for k in keys if k in first_seen] or [observed_at])
         job.first_seen_at = earliest
-        for key in keys:
-            first_seen[key] = earliest
         job.sources.sort(key=lambda r: (r.source_id, r.source_job_id))
     return sorted(merged.values(), key=lambda j: (j.company.lower(), j.title.lower(), j.id))
 
 
-def atomic_json(path: Path, value, *, pretty: bool = False) -> None:
+def atomic_json(path: Path, value, *, pretty: bool = False, max_bytes: int | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    with temporary.open("w") as handle:
-        json.dump(value, handle, ensure_ascii=False, allow_nan=False,
-                  indent=2 if pretty else None, separators=None if pretty else (",", ":"))
-        handle.write("\n")
-    temporary.replace(path)
+    try:
+        with temporary.open("w", encoding="utf-8") as handle:
+            json.dump(value, handle, ensure_ascii=False, allow_nan=False,
+                      indent=2 if pretty else None, separators=None if pretty else (",", ":"))
+            handle.write("\n")
+        if max_bytes is not None and temporary.stat().st_size > max_bytes:
+            raise RuntimeError("Snapshot exceeds the Git publication size limit; previous snapshot preserved")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def publish(plan_path: str, results_dir: str, *, root_dir: str = ".", registry_path: str | None = None) -> dict:
@@ -66,38 +82,36 @@ def publish(plan_path: str, results_dir: str, *, root_dir: str = ".", registry_p
               "discovered_profiles": plan.get("discovered_profiles", 0),
               "discovery_errors": plan.get("discovery_errors", []),
               "source_counts": dict(counts), "sources": [r.summary() for r in sorted(results.values(), key=lambda x: x.source.id)]}
-    atomic_json(root / "reports" / f"{date}.json", report, pretty=True)
-    atomic_json(root / "reports" / "latest.json", report, pretty=True)
-    successful = [r for r in results.values() if r.status in {"success", "partial"}]
-    jobs = [job for result in successful for job in result.jobs]
-    if not successful or not jobs:
-        raise RuntimeError("No matching jobs collected; preserving the previous day.json. See reports/latest.json.")
-    first_path = root / "state" / "first_seen.json"
-    first_seen = json.loads(first_path.read_text()) if first_path.exists() else {}
-    jobs = merge_jobs(jobs, first_seen, when)
+    # A listing can expire between the collection of its shard and publication.
+    cutoff = datetime.fromisoformat(when)
+    jobs = [job for result in results.values() if result.status in {"success", "partial"}
+            for job in result.jobs if job.status == "listed" and not expired(job.valid_through, cutoff)]
+    if not jobs:
+        atomic_json(root / "run" / "failed-report.json", report, pretty=True)
+        raise RuntimeError("No matching jobs collected; preserving the previous day.json. See run/failed-report.json.")
+    snapshot_path = root / "day.json"
+    jobs = merge_jobs(jobs, _first_seen(snapshot_path), when)
     complete = all(r.complete and r.status == "success" for r in results.values()) and not plan.get("discovery_errors")
     snapshot = {"schema_version": 1, "date": date, "timezone": "Asia/Kolkata",
                 "scheduled_time": "20:00", "started_at": plan["created_at"], "collected_at": when,
-                "run_url": os.getenv("RUN_URL"), "mode": plan.get("mode", "full"),
+                "run_url": report["run_url"], "mode": report["mode"],
+                "discovered_profiles": report["discovered_profiles"], "discovery_errors": report["discovery_errors"],
                 "complete": complete,
                 "coverage_note": "Observed, matching listings from configured sources. See source coverage; remote does not imply worldwide eligibility. Missing records from failed/partial sources are not confirmed closures.",
                 "job_count": len(jobs), "source_counts": dict(counts),
                 "sources": report["sources"], "jobs": [job.model_dump() for job in jobs]}
-    # Validate everything before replacing either published file.
-    encoded = json.dumps(snapshot, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
-    if len(encoded) > 90_000_000:
-        raise RuntimeError("Snapshot exceeds the 90 MB Git publication guard; previous snapshot preserved")
-    atomic_json(root / "data" / f"{date}.json", snapshot)
-    atomic_json(root / "day.json", snapshot)
-    atomic_json(first_path, first_seen)
+    atomic_json(snapshot_path, snapshot, max_bytes=90_000_000)
     if registry_path and plan.get("mode") == "full":
         registry = json.loads(Path(registry_path).read_text())
+        registry["invalid_sources"] = sorted(
+            r.source.id for r in results.values() if r.status == "failed"
+            and any(code in " ".join(r.errors) for code in ("404", "410", "422"))
+        )
         atomic_json(root / "registry" / "discovered.json", registry, pretty=True)
     summary = f"# Daily job collection\n\n- Date: **{date} (IST)**\n- Matching jobs: **{len(jobs)}**\n- Sources: **{len(results)}**\n- Coverage complete: **{complete}**\n- Source outcomes: `{dict(counts)}`\n\n| Source | Status | Seen | Kept | Notes |\n|---|---|---:|---:|---|\n"
     for result in sorted(results.values(), key=lambda r: r.source.id):
         notes = "; ".join(result.errors + result.warnings)[:300].replace("|", "/").replace("\n", " ")
         summary += f"| {result.source.name} | {result.status} | {result.jobs_seen} | {result.jobs_kept} | {notes} |\n"
-    (root / "reports" / "latest.md").write_text(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as handle:
             handle.write(summary)
