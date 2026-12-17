@@ -9,6 +9,7 @@ One daily-updated JSON file of technology jobs in India and fully remote jobs ex
 
 - [`day.json`](day.json): the only published jobs file. Each successful run replaces it with matching listings observed or reconfirmed as active, plus source coverage and errors. `first_seen_at` carries over from the previous snapshot while a job remains listed; a returning job starts a new streak.
 - `registry/discovered.json`: employer-discovery state, not a job archive.
+- [Broadsheet](https://jobs.kelvanic.com) serves `day.json` as a web app, a REST API and an MCP server. After each published run, the workflow asks Broadsheet to load the new commit. This needs the `BROADSHEET_REFRESH_TOKEN` repository secret; without it, Broadsheet picks the snapshot up within 30 minutes.
 
 The workflow starts at **20:00 IST / 14:30 UTC** daily. GitHub may delay scheduled starts; publication happens after collection completes. Run it manually from **Actions → Daily job collection → Run workflow → full**. Smoke mode generates a preview artifact without replacing published snapshots.
 

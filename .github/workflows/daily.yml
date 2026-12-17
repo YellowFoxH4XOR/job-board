@@ -226,6 +226,20 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Tell Broadsheet to load the new snapshot
+        if: ${{ (inputs.mode || 'full') == 'full' }}
+        continue-on-error: true
+        env:
+          REFRESH_TOKEN: ${{ secrets.BROADSHEET_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$REFRESH_TOKEN" ]; then
+            echo "BROADSHEET_REFRESH_TOKEN is not set; Broadsheet loads the snapshot on its next poll."
+            exit 0
+          fi
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 10 --max-time 180 \
+            -X POST https://jobs.kelvanic.com/api/refresh \
+            -H "Authorization: Bearer $REFRESH_TOKEN" -H "Content-Type: application/json" \
+            -d "{\"sha\":\"$(git rev-parse HEAD)\"}"
       - name: Upload failure diagnostics or smoke preview
         if: failure() || inputs.mode == 'smoke'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
