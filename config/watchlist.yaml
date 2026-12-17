@@ -13,13 +13,6 @@ candidates:
   - {name: F6S, url: "https://www.f6s.com/jobs/india-jobs-in-india", reason: "Bot-protected listing pages"}
   - {name: HiringCafe, url: "https://hiringcafe.com/", reason: "India-specific enumeration unverified"}
   - {name: HN Who Is Hiring, url: "https://news.ycombinator.com/submitted?id=whoishiring", reason: "Employer hiring posts, not verified active vacancy records"}
-  - {name: foundit, url: "https://www.foundit.in/search/software-developer-jobs-in-india", reason: "HTTP 403 to collection clients (including public sitemap targets); requires browser-verification bypass"}
-  - {name: Freshersworld, url: "https://www.freshersworld.com/jobs/category/it-software-job-vacancies", reason: "HTTP 403 for all public pages; no usable feed without account access"}
-  - {name: Startup.jobs, url: "https://startup.jobs/locations/india", reason: "Cloudflare challenge on HTML pages; CDN sitemap lists pages that are not collectable"}
-  - {name: Glassdoor India, url: "https://www.glassdoor.co.in/", reason: "JobSpy receives HTTP 403 from Glassdoor and requires a residential proxy"}
-  - {name: Lifen, url: "https://www.welcometothejungle.com/fr/companies/lifen/jobs", reason: "Welcome to the Jungle blocks collection clients (HTTP 403); no open Lifen roles verified"}
-  - {name: Remote.io India, url: "https://remote.io/remote-jobs/india", reason: "Public jobs API requires Cloudflare Turnstile verification (public-api-admission)"}
-  - {name: TryRemote, url: "https://tryremote.com/", reason: "Cloudflare challenge blocks public HTML pages"}
 aliases:
   AngelList Jobs: Wellfound
   Dare2Compete: Unstop

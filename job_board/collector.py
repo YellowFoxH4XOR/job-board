@@ -6,6 +6,7 @@ import logging
 from collections import Counter
 from pathlib import Path
 
+from .api_feeds import collect_adzuna, collect_jooble
 from .ats import collect_ats
 from .feeds import collect_feed
 from .filtering import classify
@@ -13,6 +14,7 @@ from .geektrust import collect_geektrust
 from .hirist import collect_hirist
 from .http import BlockedError, Fetcher
 from .models import Source, SourceResult, now_iso
+from .naukri_api import collect_naukri_api
 from .portals import collect_portal
 from .web import ATS_KINDS, collect_web
 
@@ -31,10 +33,16 @@ async def collect_one(source: Source, fetch: Fetcher) -> SourceResult:
                 await collect_feed(source, fetch, result)
             elif source.kind == "jobspy":
                 await collect_portal(source, result)
+            elif source.kind == "adzuna":
+                await collect_adzuna(source, fetch, result)
+            elif source.kind == "jooble":
+                await collect_jooble(source, fetch, result)
             elif source.kind == "geektrust":
                 await collect_geektrust(source, fetch, result)
             elif source.kind == "hirist":
                 await collect_hirist(source, fetch, result)
+            elif source.kind == "naukri_api":
+                await collect_naukri_api(source, fetch, result)
             else:
                 await collect_web(source, fetch, result)
     except BlockedError as exc:

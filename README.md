@@ -27,8 +27,10 @@ The seed registry includes Weekday, Instahyre, major portals (LinkedIn, Indeed, 
 - HTML/JSON-LD, React Flight, and Homerun/Vue discovery for career pages and public boards. Configured JavaScript pages use isolated Chromium rendering, including public pagination controls; access-verification pages remain reported as blocked.
 - Isolated JobSpy processes for the configured major portals (LinkedIn, Indeed, Naukri), with a technology-role query matrix and bounded 200-record batches. Completed batches survive later timeouts. Descriptions are retained as supplied by the search response; per-job detail fetching is off by default to avoid losing an entire query to slow detail requests.
 - Automatic company discovery from the community-maintained [Remote In Tech](https://github.com/remoteintech/remote-jobs) profiles. Each full run refreshes directory metadata, recognizes direct ATS URLs, and checks up to 80 unresolved career sites (oldest checked first). Resolved sources join daily collection. Directory region/remote-policy labels are **hints, not proof of vacancy eligibility**.
+- ATS board discovery through the Common Crawl index: every run samples index blocks for Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Teamtailor, Personio and Workday URLs, extracts tenant boards whose public API still returns postings, and registers them as employer sources. Dead tenants are remembered for 30 days. Employer sources rotate oldest-planned-first, capped per run (`--employer-limit`, default 600), so the registry can grow without stretching one run.
+- A bypass ladder for sources that gate datacenter addresses: (1) plain request, (2) browser TLS/HTTP2 fingerprint via `curl_cffi`, (3) rotating free proxy pool refreshed daily into `state/proxies.json`, (4) reader relays. JavaScript pages use a stealth-patched Chromium (`patchright`) with a real browser fingerprint (`RENDER_HEADED=1` runs it headed under Xvfb) and retry once through a proxy before reporting blocked. Portal batches try direct first and only then use proxies.
 
-Edit `config/sources.yaml` and `config/employers.yaml` to add or tune sources. `config/watchlist.yaml` records gated/paid/unresolved sources and aliases; these are not silently counted as operational adapters. Currently watchlisted because collection is blocked without proxies or verification bypass: Glassdoor, foundit, Freshersworld, Startup.jobs, Remote.io, TryRemote, and Lifen.
+Edit `config/sources.yaml` and `config/employers.yaml` to add or tune sources. `config/watchlist.yaml` records gated, paid or unresolved sources and aliases; these are not silently counted as operational adapters. Currently watchlisted: foundit and Lifen (Akamai/residential-IP gates), plus API-key and unverified sources. Adzuna and Jooble are configured but stay `blocked` until `ADZUNA_APP_ID`/`ADZUNA_APP_KEY`/`JOOBLE_KEY` repository secrets exist.
 
 ## Coverage is explicit
 
@@ -40,7 +42,7 @@ Edit `config/sources.yaml` and `config/employers.yaml` to add or tune sources. `
 - `unsupported`: a page did not expose structured/readable job records; a dedicated or rendering adapter is needed.
 - `failed`: a transport/parser/runtime failure, or a missing shard artifact.
 
-HTML discovery and keyword searches never claim exhaustive coverage. The collector does not bypass login, bot verification, or source access restrictions. Missing records from failed/partial sources are **not confirmed closures**. Partial runs publish observed records and report gaps. A total failure or zero matching results preserves the last good `day.json`; diagnostics remain available as workflow artifacts.
+HTML discovery and keyword searches never claim exhaustive coverage. The collector never logs in and never solves CAPTCHAs: it only re-fingerprints, rotates free proxies and relays, which fails soft back to `blocked`. Missing records from failed/partial sources are **not confirmed closures**. Partial runs publish observed records and report gaps. A total failure or zero matching results preserves the last good `day.json`; diagnostics remain available as workflow artifacts.
 
 Known feed boundaries include Remotive's 24-hour delay, 4dayweek's up-to-48-hour delay, Jobicy's seven-day discovery window/three-hour delay, and RSS retention windows. Jobicy IDs are retained in the Actions cache and status-checked; cache loss means older unknown IDs cannot be recovered from its discovery feed.
 
@@ -55,12 +57,13 @@ Job descriptions, original listing/application links, salary metadata, timestamp
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 (uv can install it).
 
 ```bash
-uv sync --extra portals --extra browser
-uv run --extra browser python -m playwright install chromium
+uv sync --extra portals --extra browser --extra impersonate
+uv run --extra browser python -m patchright install chromium
 uv run ruff check .
 uv run pytest -q
 uv run job-board discover --mode smoke
 uv run --extra portals --extra browser job-board collect --shard feeds
+uv run job-board proxies refresh   # optional: refresh the free proxy pool used by the ladder
 ```
 
 `run/plan.json` contains all generated shard names. Collect each desired shard into a separate directory, then merge:

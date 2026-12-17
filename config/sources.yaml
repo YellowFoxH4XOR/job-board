@@ -24,6 +24,24 @@ sources:
   - {id: hasjob, name: Hasjob, kind: rss, group: feed, url: "https://hasjob.co/feed"}
   - {id: pythonjobs, name: Python.org Jobs, kind: rss, group: feed, url: "https://www.python.org/jobs/feed/rss/"}
   - {id: authenticjobs, name: Authentic Jobs, kind: rss, group: feed, url: "https://authenticjobs.com/?feed=job_feed"}
+  - id: adzuna
+    name: Adzuna
+    kind: adzuna
+    group: feed
+    url: https://api.adzuna.com/v1/api/jobs/in/search
+    max_pages: 3
+    timeout_seconds: 900
+    options:
+      queries: [software engineer, backend developer, frontend developer, data engineer, data scientist, machine learning engineer, devops engineer, qa engineer]
+  - id: jooble
+    name: Jooble
+    kind: jooble
+    group: feed
+    url: https://jooble.org/api
+    max_pages: 3
+    timeout_seconds: 900
+    options:
+      queries: [software engineer, backend developer, frontend developer, data engineer, data scientist, machine learning engineer, devops engineer, qa engineer]
 
   - id: weekday
     name: Weekday
@@ -76,6 +94,11 @@ sources:
   - {id: apna, name: apna, kind: generic, group: board, url: "https://apna.co/jobs/software-engineering-jobs"}
   - {id: yc, name: YC Work at a Startup, kind: generic, group: board, url: "https://www.ycombinator.com/jobs/location/india"}
   - {id: nodesk, name: NoDesk, kind: generic, group: board, url: "https://nodesk.co/remote-jobs/"}
+  - {id: foundit, name: foundit, kind: generic, group: board, url: "https://www.foundit.in/search/software-developer-jobs-in-india", max_details: 400}
+  - {id: freshersworld, name: Freshersworld, kind: generic, group: board, url: "https://www.freshersworld.com/jobs/category/it-software-job-vacancies"}
+  - {id: startupjobs, name: Startup.jobs, kind: generic, group: board, url: "https://startup.jobs/locations/india"}
+  - {id: remoteio, name: Remote.io India, kind: generic, group: board, url: "https://remote.io/remote-jobs/india", options: {render: true, render_details: true, render_wait_selector: 'a[href*="-at-"]'}}
+  - {id: tryremote, name: TryRemote, kind: generic, group: board, url: "https://tryremote.com/"}
   - {id: javascriptjobs, name: JavaScript.jobs, kind: generic, group: board, url: "https://javascript.jobs/remote"}
   - {id: web3career, name: Web3.career, kind: generic, group: board, url: "https://web3.career/web3-jobs-india"}
   - {id: cryptojobslist, name: CryptoJobsList, kind: generic, group: board, url: "https://cryptojobslist.com/jobs-india"}
@@ -103,5 +126,22 @@ sources:
     tenant: naukri
     group: portal
     url: https://www.naukri.com/
+    timeout_seconds: 2400
+    options: {queries: *queries, results_per_query: 1000, query_timeout_seconds: 150}
+  - id: naukri-api
+    name: Naukri search API
+    kind: naukri_api
+    tenant: naukri
+    group: portal
+    url: https://www.naukri.com/
+    enabled: false
+    timeout_seconds: 2400
+    options: {queries: *queries, results_per_query: 1000, pace_seconds: 0.8}
+  - id: glassdoor
+    name: Glassdoor India
+    kind: jobspy
+    tenant: glassdoor
+    group: portal
+    url: https://www.glassdoor.co.in/
     timeout_seconds: 2100
     options: {queries: *queries, results_per_query: 1000, query_timeout_seconds: 150}
